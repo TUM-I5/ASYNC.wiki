@@ -9,15 +9,6 @@ The I/O module:
 ```c++
 #include "async/Module.h"
 #include "MyIOExecutor.h"
-
-struct InitParam {
-    // List all parameters required for initialization
-};
-
-struct Param {
-    // List all parameters required for writing one time step:
-    double timestep;
-}
     
 class MyIOModule : ::Module<MyIOExecutor, InitParam, Param>
 {
@@ -80,5 +71,50 @@ public:
         // Has to be called here
         executor.finalize();
     }
+};
+```
+
+The I/O executor:
+```c++
+#include "async/ExecInfo.h"
+
+struct InitParam {
+    // List all parameters required for initialization
+};
+
+struct Param {
+    // List all parameters required for writing one time step:
+    double timestep;
+};
+
+class MyIOExecutor
+{
+private:
+    // file handle, etc.
+
+public:
+    void execInit(const async::ExecInfo &info, const InitParam &param)
+    {
+        // Get the file name
+        const char* filename = static_cast<const char*>(info.buffer(0));
+
+        // Get the size of the data
+        unsigned long size = info.bufferSize(1) / sizeof(double);
+
+        // Open the file ...
+    }
+
+    void exec(const async::ExecInfo &info, const Param &param)
+    {
+        const double* data = static_cast<const double*>(info.buffer(1));
+        unsigned long size = info.bufferSize(1) / sizeof(double);
+
+        // Write the data
+     }
+
+     void finalize()
+     {
+         // Close the file
+     }
 };
 ```
