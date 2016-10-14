@@ -1,5 +1,9 @@
 Welcome to the ASYNC wiki!
 
+# Examples
+
+* [[High level interface example]]
+
 # Tuning environment variables
 * **ASYNC_MODE** The asynchronous mode that should be used (SYNC, THREAD or MPI). Default: SYNC
 * **ASYNC_PIN_CORE** The core to which the asynchronous thread should be pinned. Use negative values to pin to the last cores (e.g. -1 will pin all asynchronous threads to the last core). Only available in asynchronous thread mode Default: -1
