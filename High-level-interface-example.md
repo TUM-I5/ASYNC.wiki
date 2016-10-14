@@ -45,20 +45,23 @@ public:
         this->numElements;
     }
 
-    void write(double timestep)
+    void write(double time)
     {
+        // Wait for the previous I/O step
+        wait();
+
         // Send the data buffer
         sendBuffer(1, numElements * sizeof(double));
 
         //  Trigger the write, this will call executor.exec(param)
         Param param;
-        param.timestep = timestep;
+        param.time = time;
         call(param);
     }
 
     void close()
     {
-        // Wait for the last IO step
+        // Wait for the last I/O step
         wait();
     
         // Finalize the I/O module
@@ -84,7 +87,7 @@ struct InitParam {
 
 struct Param {
     // List all parameters required for writing one time step:
-    double timestep;
+    double time;
 };
 
 class MyIOExecutor
@@ -117,4 +120,51 @@ public:
          // Close the file
      }
 };
+```
+
+Putting everything together:
+```c++
+#include <mpi.h>
+
+#include "async/Dispatcher.h"
+#include "MyIOModule.h"
+
+int main(int argc, char* argv[])
+{
+    // MPI_THREAD_MULTIPLE is required if you use MPI (e.g. MPI-IO) in the executor
+    int provided;
+    MPI_Init_thread(&argc, &argv, MPI_THREAD_MULTIPLE, &provided);
+
+    async::Dispatcher dispatcher;
+    MyIOModule iomodule;
+
+    dispatcher.init();
+    // The communicator that should be used instead of MPI_COMM_WORLD
+    MPI_Comm commWorld = dispatcher.commWorld();
+
+    if (!dispatcher.dispatch()
+        // Your setup goes here
+
+       iomodule.init(filename, data, numElements);
+
+       // The time loop
+       while (time < endtime) {
+           // Compute
+
+           if (doIO)
+               iomodule.write(time);
+          
+           time += timestep;
+       }
+
+       // Close the file
+       iomodule.close();
+    }
+
+    dispatcher.finalize();
+
+    MPI_Finalize();
+
+    return 0;
+}
 ```
