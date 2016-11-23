@@ -41,6 +41,9 @@ public:
         InitParam param;
         callInit(param);
 
+        // Remove buffers no longer used
+        removeBuffer(0);
+
         // Store the number of elements for later
         this->numElements;
     }
