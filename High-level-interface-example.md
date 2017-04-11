@@ -29,7 +29,7 @@ public:
     {
         // Add buffer to transfer the file name
         // The last parameter tells ASYNC that the buffer content will be the same on all nodes
-        addSyncBuffer(filename, strlen(filename), false);
+        addSyncBuffer(filename, strlen(filename), true);
 
         // Add buffer to transfer the data (required later)
         addBuffer(data, numElements*sizeof(double));
