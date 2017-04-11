@@ -10,7 +10,7 @@ The I/O module:
 #include "async/Module.h"
 #include "MyIOExecutor.h"
     
-class MyIOModule : ::Module<MyIOExecutor, InitParam, Param>
+class MyIOModule : async::Module<MyIOExecutor, InitParam, Param>
 {
 private:
     MyIOExecutor executor;
@@ -27,6 +27,8 @@ public:
 
     void init(const char* filename, const double* data, unsigned long numElements)
     {
+        async::Module<MyIOExecutor, InitParam, Param>::init()
+
         // Add buffer to transfer the file name
         // The last parameter tells ASYNC that the buffer content will be the same on all nodes
         addSyncBuffer(filename, strlen(filename), true);
