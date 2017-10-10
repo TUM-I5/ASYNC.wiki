@@ -118,12 +118,12 @@ public:
         unsigned long size = info.bufferSize(1) / sizeof(double);
 
         // Write the data
-     }
+    }
 
-     void finalize()
-     {
-         // Close the file
-     }
+    void finalize()
+    {
+        // Close the file
+    }
 };
 ```
 
