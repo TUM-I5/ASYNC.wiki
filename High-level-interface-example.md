@@ -147,7 +147,7 @@ int main(int argc, char* argv[])
     // The communicator that should be used instead of MPI_COMM_WORLD
     MPI_Comm commWorld = dispatcher.commWorld();
 
-    if (dispatcher.dispatch())
+    if (dispatcher.dispatch()) {
         // Your setup goes here
 
        iomodule.init(filename, data, numElements);
